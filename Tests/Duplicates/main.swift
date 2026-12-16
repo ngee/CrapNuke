@@ -38,5 +38,14 @@ try! Data("changed".utf8).write(to: third.url)
 let done = engine.clean(groups, ticked: [second.id, third.id])
 check(done.removed.map(\.id) == [second.id] && done.failed.map(\.id) == [third.id], "removes only copies still identical")
 check(fm.fileExists(atPath: keeper.url.path), "keeps the unticked copy")
+let stopped = DispatchSemaphore(value: 0)
+var empty = false
+Task.detached {
+    withUnsafeCurrentTask { $0?.cancel() }
+    empty = engine.scan().isEmpty
+    stopped.signal()
+}
+stopped.wait()
+check(empty, "a cancelled duplicate scan stops")
 try! fm.removeItem(at: base)
 exit(failures == 0 ? 0 : 1)

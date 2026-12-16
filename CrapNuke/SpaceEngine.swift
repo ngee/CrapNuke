@@ -64,7 +64,7 @@ struct SpaceEngine {
         let v = try? url.resourceValues(forKeys: Self.keys)
         var node = SpaceNode(url: url, name: url.lastPathComponent, size: 0)
         node.hasLibrary = Self.libraryTypes.contains(url.pathExtension.lowercased())
-        if v?.isSymbolicLink == true { return node }
+        if v?.isSymbolicLink == true || Task.isCancelled { return node }
         guard v?.isDirectory == true else {
             node.size = Int64(v?.totalFileAllocatedSize ?? 0)
             return node

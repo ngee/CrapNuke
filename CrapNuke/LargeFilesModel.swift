@@ -7,6 +7,8 @@ final class LargeFilesModel {
     enum Phase { case idle, scanning, results, cleaning }
 
     private(set) var phase = Phase.idle
+    /// Stops the running scan.
+    private(set) var cancel: () -> Void = {}
     private(set) var files: [LargeFile] = []
     private(set) var denied: [String] = []
     private(set) var lastReport: String?
@@ -37,7 +39,14 @@ final class LargeFilesModel {
     }
 
     private func reload() async {
-        (files, denied) = await Task.detached { LargeFileEngine().scan() }.value
+        let work = Task.detached { LargeFileEngine().scan() }
+        cancel = { work.cancel() }
+        let found = await work.value
+        if work.isCancelled {
+            phase = .idle
+            return
+        }
+        (files, denied) = found
         ticked = []
         phase = .results
     }

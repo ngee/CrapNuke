@@ -10,7 +10,10 @@ struct LargeFilesView: View {
         case .idle:
             SectionView(section: .largeFiles) { Task { await model.scan() } }
         case .scanning:
-            busy("Looking for large files…")
+            VStack {
+                busy("Looking for large files…")
+                CancelButton { model.cancel() }.padding(.bottom, 36)
+            }
         case .cleaning:
             busy("Moving to Trash…")
         case .results:

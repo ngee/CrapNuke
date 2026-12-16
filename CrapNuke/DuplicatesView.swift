@@ -13,6 +13,7 @@ struct DuplicatesView: View {
             VStack(spacing: 20) {
                 ProgressRing(value: model.progress)
                 Text("Comparing files… this can take a few minutes.").font(.title3)
+                CancelButton { model.cancel() }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .cleaning:

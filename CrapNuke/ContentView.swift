@@ -7,6 +7,11 @@ struct ContentView: View {
     @State private var uninstaller = UninstallModel()
     @State private var spaceMap = SpaceMapModel()
     @State private var duplicates = DuplicatesModel()
+    @State private var similar = SimilarModel()
+    @State private var clutter = ClutterModel()
+    @State private var orphans = OrphansModel()
+    @State private var browsers = BrowsersModel()
+    @State private var showOrphans = false
     @State private var crapScan = CrapScanModel()
 
     var body: some View {
@@ -14,17 +19,27 @@ struct ContentView: View {
             Sidebar(selection: $selection)
             if selection == .smartScan {
                 CrapScanView(model: crapScan, cleanup: cleanup, largeFiles: largeFiles,
-                             duplicates: duplicates, uninstaller: uninstaller) { selection = $0 }
+                             duplicates: duplicates, similar: similar, uninstaller: uninstaller) { selection = $0 }
             } else if selection == .cleanup {
                 CleanupView(model: cleanup)
             } else if selection == .largeFiles {
                 LargeFilesView(model: largeFiles)
             } else if selection == .uninstaller {
-                UninstallView(model: uninstaller)
+                TabbedPage(titles: ("Installed apps", "Leftovers"), second: $showOrphans) {
+                    UninstallView(model: uninstaller)
+                } secondView: {
+                    OrphansView(model: orphans)
+                }
             } else if selection == .spaceMap {
                 SpaceMapView(model: spaceMap)
             } else if selection == .duplicates {
                 DuplicatesView(model: duplicates)
+            } else if selection == .similarPhotos {
+                SimilarView(model: similar)
+            } else if selection == .photoClutter {
+                ClutterView(model: clutter)
+            } else if selection == .browsers {
+                BrowsersView(model: browsers)
             } else if selection == .speed {
                 SpeedView()
             }
@@ -138,5 +153,16 @@ struct ProgressRing: View {
         }
         .frame(width: 170, height: 170)
         .animation(.linear(duration: 0.2), value: value)
+    }
+}
+
+/// Stops a scan. Never offered while files are being removed.
+struct CancelButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button("Cancel", action: action)
+            .controlSize(.large)
+            .keyboardShortcut(.cancelAction)
     }
 }

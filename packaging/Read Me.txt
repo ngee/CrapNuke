@@ -19,12 +19,16 @@ FIRST START
 
 WHAT IT DOES
   Crap Scan     One scan for junk, large files, duplicates, apps and startup items
-  Cleanup       App caches, logs, Xcode leftovers, old installers and the Trash
+  Cleanup       App caches, logs, Xcode leftovers, old installers,
+                iPhone backups and the Trash
   Large Files   Files of 100 MB or more ("old" = unchanged for 3 months)
   Uninstaller   Removes an app and its leftovers
   Space Map     Shows what fills your home folder
-  Duplicates    Exact copies; one copy always stays
-  Speed         Processor, memory, disk and startup helpers
+  Duplicates    Exact copies; one always stays
+  Similar Photos  Shots that look nearly the same
+  Photo Clutter   Screenshots, snapshots of receipts and poor shots
+  Browsers      Caches, history and cookies
+  Speed         Processor, memory, disk and startup helpers (also in the menu bar)
 
   It does not scan for malware.
 
@@ -32,6 +36,8 @@ SAFETY
   - Nothing is removed without your confirmation.
   - Removed files go to the Trash. Exception: items you tick under "Trash"
     on the Cleanup page are deleted for good.
+  - Library photos go to Recently Deleted in Photos. With iCloud Photos they
+    also leave your other devices.
   - Quit other apps before cleaning their caches.
   - Check what you tick and keep a backup. Use at your own risk.
 

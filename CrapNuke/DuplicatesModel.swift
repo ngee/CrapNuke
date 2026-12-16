@@ -7,6 +7,8 @@ final class DuplicatesModel {
     enum Phase { case idle, scanning, results, cleaning }
 
     private(set) var phase = Phase.idle
+    /// Stops the running scan.
+    private(set) var cancel: () -> Void = {}
     private(set) var groups: [DuplicateGroup] = []
     private(set) var progress = 0.0
     private(set) var lastReport: String?
@@ -45,7 +47,6 @@ final class DuplicatesModel {
         let bytes = outcome.removed.reduce(0) { $0 + $1.size }
         var report = "Moved \(outcome.removed.count) copies (\(CleanupModel.format(bytes))) to the Trash."
         if !outcome.failed.isEmpty { report += " \(outcome.failed.count) could not be moved." }
-        phase = .scanning
         await reload()
         lastReport = report
     }
@@ -60,8 +61,14 @@ final class DuplicatesModel {
             sender.finish()
             return found
         }
+        cancel = { work.cancel() }
         for await value in updates { progress = min(value, 1) }
-        groups = await work.value
+        let found = await work.value
+        if work.isCancelled {
+            phase = .idle
+            return
+        }
+        groups = found
         ticked = []
         phase = .results
     }

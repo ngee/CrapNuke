@@ -33,5 +33,14 @@ let bad = ["Other/outside.bin", "Music/Music/Media/song.m4a", "Downloads/../Othe
 check(engine.clean(bad).failed.count == 4 && exists("Other/outside.bin"), "refuses off-limits and outside files")
 let done = engine.clean(found.filter { $0.name == "big.bin" })
 check(done.removed.count == 1 && !exists("Downloads/big.bin") && exists("Documents/deep/old.bin"), "moves only the chosen file")
+let stopped = DispatchSemaphore(value: 0)
+var empty = false
+Task.detached {
+    withUnsafeCurrentTask { $0?.cancel() }
+    empty = engine.scan().files.isEmpty
+    stopped.signal()
+}
+stopped.wait()
+check(empty, "a cancelled large file scan stops")
 try! fm.removeItem(at: base)
 exit(failures == 0 ? 0 : 1)

@@ -7,6 +7,8 @@ final class SpaceMapModel {
     enum Phase { case idle, busy, results }
 
     private(set) var phase = Phase.idle
+    /// Stops the running scan.
+    private(set) var cancel: () -> Void = {}
     private(set) var root: SpaceNode?
     private(set) var blocked = 0
     private(set) var message: String?
@@ -35,11 +37,16 @@ final class SpaceMapModel {
             sender.finish()
             return result
         }
+        cancel = { work.cancel() }
         for await value in updates {
             progress = max(progress ?? 0, min(value, 1))
         }
         let result = await work.value
         progress = nil
+        if work.isCancelled {
+            phase = .idle
+            return
+        }
         root = result.root
         blocked = result.blocked
         trail = []

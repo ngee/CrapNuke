@@ -11,12 +11,15 @@ A free, open-source cleaner for macOS, written in SwiftUI.
 | Page | What you get |
 |---|---|
 | Crap Scan | One scan for junk, large files, duplicates, apps and startup helpers |
-| Cleanup | App caches, logs, Xcode leftovers, old installers and the Trash |
+| Cleanup | App caches, logs, Xcode leftovers, old installers, iPhone backups and the Trash |
 | Large Files | Files of 100 MB or more; "old" means unchanged for 3 months |
-| Uninstaller | Removes an app and the leftovers filed under its ID |
+| Uninstaller | Removes an app and its leftovers; guesses at leftovers of apps already gone |
 | Space Map | A ring chart of your home folder; cloud drives are optional |
 | Duplicates | Exact copies of 1 MB or more; one copy always stays |
-| Speed | Processor, memory and disk use; switch startup helpers off and on |
+| Similar Photos | Look-alike shots in your Photos library and folders (not screenshots); one of each always stays |
+| Photo Clutter | Screenshots, and on macOS 15 guesses at receipts, documents and poor shots; favorites are never listed |
+| Browsers | Caches, history and cookies; bookmarks and passwords are never touched |
+| Speed | Processor, memory and disk use (also in the menu bar); switch startup helpers off and on |
 
 It does **not** scan for malware.
 
@@ -25,6 +28,8 @@ It does **not** scan for malware.
 - Nothing is removed without a confirmation.
 - Removed files go to the Trash. The one exception: if you tick items on the
   Cleanup page under **Trash**, they are deleted for good.
+- Photos removed from your Photos library go to **Recently Deleted**, and macOS
+  asks you to confirm too. With iCloud Photos they leave your other devices.
 - Caches and logs belonging to Apple are left alone.
 
 This app removes files. Check what you tick, keep a backup, and use it at your

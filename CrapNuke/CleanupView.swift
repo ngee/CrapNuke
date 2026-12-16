@@ -11,7 +11,10 @@ struct CleanupView: View {
         case .idle:
             SectionView(section: .cleanup) { Task { await model.scan() } }
         case .scanning:
-            busy("Looking for junk…")
+            VStack {
+                busy("Looking for junk…")
+                CancelButton { model.cancel() }.padding(.bottom, 36)
+            }
         case .cleaning:
             busy("Cleaning…")
         case .results:
@@ -79,6 +82,9 @@ struct CleanupView: View {
         if junk.contains(where: { $0.category == .installers }) {
             lines.append("If Downloads or Desktop sync with iCloud, installers also disappear from your other devices.")
         }
+        if junk.contains(where: { $0.category == .backups }) {
+            lines.append("You ticked a device backup. Without it you may not be able to restore that phone or tablet.")
+        }
         if !trash.isEmpty {
             lines.append("\(CleanupModel.format(trash)) already in the Trash will be PERMANENTLY deleted. This cannot be undone.")
         }
@@ -105,7 +111,7 @@ struct CategoryCard: View {
                         }
                     }))
                     .labelsHidden()
-                    .disabled(items.isEmpty)
+                    .disabled(items.isEmpty || category == .backups)
 
                 VStack(alignment: .leading) {
                     Text(category.title).font(.headline)

@@ -2,13 +2,18 @@ import SwiftUI
 
 /// The Crap Scan screen, before and after scanning. It only displays; all actions are passed in.
 struct CrapResults: View {
-    struct Numbers {
+    struct Numbers: Codable, Equatable {
         var junk = "", largeFiles = "", helpers = 0, apps = 0, duplicates = 0
+        /// Optional so that numbers saved before this existed still load.
+        var similar: Int?
     }
 
     let numbers: Numbers
     /// False until a scan has finished: numbers show as dashes and the round button says Scan.
     var scanned = true
+    /// When the numbers shown come from an earlier run of the app.
+    var lastScan: Date?
+    private var hasNumbers: Bool { scanned || lastScan != nil }
     var report: String?
     var busy = false
     @Binding var cleanupTicked: Bool
@@ -31,7 +36,7 @@ struct CrapResults: View {
                     Spacer()
                 }
             }
-            Text(scanned ? "Your crap is ready to nuke. Look what we found:" : "Ready to find your crap? Press Scan.")
+            Text(headline)
                 .font(.system(size: 24, weight: .medium))
                 .multilineTextAlignment(.center)
             if let report {
@@ -39,13 +44,14 @@ struct CrapResults: View {
             }
 
             HStack(spacing: 14) {
-                card(.cleanup, "Cleanup", scanned ? numbers.junk + " of junk" : "–", "to clean", .green, ticked: $cleanupTicked)
-                card(.largeFiles, "Large Files", scanned ? numbers.largeFiles : "–", "in big files", .orange)
+                card(.cleanup, "Cleanup", hasNumbers ? numbers.junk + " of junk" : "–", "to clean", .green, ticked: $cleanupTicked)
+                card(.largeFiles, "Large Files", hasNumbers ? numbers.largeFiles : "–", "in big files", .orange)
                 card(.speed, "Performance", count(numbers.helpers, "item"), "starting by itself", .red)
             }
             HStack(spacing: 14) {
                 card(.uninstaller, "Applications", count(numbers.apps, "app"), "installed", .blue)
                 card(.duplicates, "My Clutter", count(numbers.duplicates, "duplicate"), "to review", .teal)
+                card(.similarPhotos, "Photos", numbers.similar.map { count($0, "look-alike") } ?? "–", "to compare", .pink)
             }
 
             Button(action: run) {
@@ -69,8 +75,14 @@ struct CrapResults: View {
         .padding(.bottom, 16)
     }
 
+    private var headline: String {
+        if scanned { return "Your crap is ready to nuke. Look what we found:" }
+        guard let lastScan else { return "Ready to find your crap? Press Scan." }
+        return "Last scan: \(lastScan.formatted(date: .abbreviated, time: .shortened)). Press Scan to refresh."
+    }
+
     private func count(_ n: Int, _ word: String) -> String {
-        scanned ? "\(n) \(word)\(n == 1 ? "" : "s")" : "–"
+        hasNumbers ? "\(n) \(word)\(n == 1 ? "" : "s")" : "–"
     }
 
     private func card(_ section: AppSection, _ title: String, _ headline: String, _ detail: String,

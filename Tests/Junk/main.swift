@@ -45,5 +45,18 @@ check(Set(found.map(\.name)) == ["App.dmg", "Tool.PKG"], "finds installers in Do
 let zip = JunkItem(url: home.appending(path: "Downloads/photos.zip"), category: .installers, size: 1)
 check(engine.clean([zip]).failed.count == 1 && exists("Downloads/photos.zip"), "refuses other files in Downloads")
 check(engine.clean(found).removed.count == 2 && !exists("Downloads/App.dmg") && exists("Documents/Keep.dmg"), "moves only the chosen installers")
+make("Library/Application Support/MobileSync/Backup/abc/Info.plist"); make("Library/Application Support/MobileSync/Backup/other/x")
+(["Device Name": "Test Phone"] as NSDictionary).write(to: home.appending(path: "Library/Application Support/MobileSync/Backup/abc/Info.plist"), atomically: true)
+let backups = engine.scan().items.filter { $0.category == .backups }
+check(backups.map(\.name) == ["Test Phone"] && !JunkCategory.backups.isJunk && !JunkCategory.installers.isJunk, "names device backups and keeps them out of Run")
+let stopped = DispatchSemaphore(value: 0)
+var empty = false
+Task.detached {
+    withUnsafeCurrentTask { $0?.cancel() }
+    empty = engine.scan().items.isEmpty
+    stopped.signal()
+}
+stopped.wait()
+check(empty, "a cancelled junk scan stops")
 try! fm.removeItem(at: base)
 exit(failures == 0 ? 0 : 1)

@@ -45,5 +45,14 @@ check(cloud(engine.scan().root) == [false, false, false], "cloud drives left out
 check(!seen.isEmpty && seen == seen.sorted() && abs(seen.last! - 1) < 0.001, "progress rises to 100%")
 engine.includeCloud = true
 check(cloud(engine.scan().root) == [true, true, true], "cloud drives counted when switched on")
+let stopped = DispatchSemaphore(value: 0)
+var empty = false
+Task.detached {
+    withUnsafeCurrentTask { $0?.cancel() }
+    empty = engine.scan().root.children.isEmpty
+    stopped.signal()
+}
+stopped.wait()
+check(empty, "a cancelled space scan stops")
 try! fm.removeItem(at: base)
 exit(failures == 0 ? 0 : 1)

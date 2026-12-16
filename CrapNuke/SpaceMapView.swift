@@ -29,6 +29,7 @@ struct SpaceMapView: View {
                 if let progress = model.progress {
                     ProgressRing(value: progress)
                     Text("Measuring… this can take a few minutes.").font(.title3)
+                    CancelButton { model.cancel() }
                 } else {
                     ProgressView().controlSize(.large)
                     Text("Working…").font(.title3)

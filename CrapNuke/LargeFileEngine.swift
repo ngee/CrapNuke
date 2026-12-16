@@ -37,7 +37,7 @@ struct LargeFileEngine {
             let walker = FileManager.default.enumerator(
                 at: root, includingPropertiesForKeys: Array(Self.keys),
                 options: [.skipsHiddenFiles, .skipsPackageDescendants])
-            while let url = walker?.nextObject() as? URL {
+            while !Task.isCancelled, let url = walker?.nextObject() as? URL {
                 if isOffLimits(url) {
                     walker?.skipDescendants()
                 } else if let file = largeFile(at: url) {

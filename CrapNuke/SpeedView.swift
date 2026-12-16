@@ -6,10 +6,15 @@ struct SpeedView: View {
     @State private var pending: StartupHelper?
     @State private var confirming = false
     @State private var message: String?
+    @AppStorage("menuBarMonitor") private var showMonitor = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Speed").font(.largeTitle.bold())
+            HStack {
+                Text("Speed").font(.largeTitle.bold())
+                Spacer()
+                Toggle("Show in menu bar", isOn: $showMonitor).toggleStyle(.switch)
+            }
 
             HStack(spacing: 24) {
                 gauge("Processor", stats.cpu, "in use right now")

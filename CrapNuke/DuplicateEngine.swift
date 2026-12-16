@@ -81,7 +81,7 @@ struct DuplicateEngine {
                 at: places.home.appending(path: folder, directoryHint: .isDirectory),
                 includingPropertiesForKeys: Array(keys),
                 options: [.skipsHiddenFiles, .skipsPackageDescendants])
-            while let url = walker?.nextObject() as? URL {
+            while !Task.isCancelled, let url = walker?.nextObject() as? URL {
                 if places.isOffLimits(url) { walker?.skipDescendants(); continue }
                 guard let v = try? url.resourceValues(forKeys: keys), v.isRegularFile == true,
                       let size = v.fileSize, size >= minimumSize, isDownloaded(url) else { continue }
@@ -104,6 +104,7 @@ struct DuplicateEngine {
         var hasher = SHA256()
         var left = limit
         while left > 0 {
+            if Task.isCancelled { return nil }
             let more: Bool? = autoreleasepool {
                 do {
                     guard let data = try handle.read(upToCount: min(left, 4_194_304)), !data.isEmpty else { return false }

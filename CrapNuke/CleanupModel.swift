@@ -7,6 +7,8 @@ final class CleanupModel {
     enum Phase { case idle, scanning, results, cleaning }
 
     private(set) var phase = Phase.idle
+    /// Stops the running scan.
+    private(set) var cancel: () -> Void = {}
     private(set) var result = ScanResult()
     private(set) var lastReport: String?
     /// Nothing is ever ticked in advance.
@@ -41,7 +43,14 @@ final class CleanupModel {
     }
 
     private func reload() async {
-        result = await Task.detached { JunkEngine().scan() }.value
+        let work = Task.detached { JunkEngine().scan() }
+        cancel = { work.cancel() }
+        let found = await work.value
+        if work.isCancelled {
+            phase = .idle
+            return
+        }
+        result = found
         ticked = []
         phase = .results
     }

@@ -18,6 +18,10 @@ check Uninstaller JunkEngine UninstallEngine
 check SpaceMap LargeFileEngine SpaceEngine
 check Duplicates LargeFileEngine DuplicateEngine
 check Speed StartupEngine SystemMonitor
+check Browsers JunkEngine BrowserEngine
+check Leftovers JunkEngine UninstallEngine OrphanEngine
+check Similar LargeFileEngine DuplicateEngine SimilarEngine PhotoLibraryEngine
+check Clutter LargeFileEngine DuplicateEngine SimilarEngine PhotoLibraryEngine ClutterEngine
 rm -rf "$out"
 [ $status -eq 0 ] && echo "All checks passed." || echo "Some checks FAILED."
 exit $status
