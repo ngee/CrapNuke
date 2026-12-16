@@ -44,8 +44,10 @@ struct CrapScanView: View {
     @State private var confirming = false
     @State private var cleanupTicked = true
 
-    /// Everything that can be restored afterwards: the Trash itself is never included.
-    private var junk: [JunkItem] { cleanup.result.items.filter { $0.category != .trash } }
+    /// What Run removes. Never the Trash, and not installers: those are your own downloads.
+    private var junk: [JunkItem] {
+        cleanup.result.items.filter { $0.category != .trash && $0.category != .installers }
+    }
 
     var body: some View {
         if let step = model.step {

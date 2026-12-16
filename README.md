@@ -11,7 +11,7 @@ A free, open-source cleaner for macOS, written in SwiftUI.
 | Page | What you get |
 |---|---|
 | Crap Scan | One scan for junk, large files, duplicates, apps and startup helpers |
-| Cleanup | App caches, logs, Xcode leftovers and the Trash |
+| Cleanup | App caches, logs, Xcode leftovers, old installers and the Trash |
 | Large Files | Files of 100 MB or more; "old" means unchanged for 3 months |
 | Uninstaller | Removes an app and the leftovers filed under its ID |
 | Space Map | A ring chart of your home folder; cloud drives are optional |

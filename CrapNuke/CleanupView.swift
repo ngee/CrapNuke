@@ -76,6 +76,9 @@ struct CleanupView: View {
         if !junk.isEmpty {
             lines.append("\(CleanupModel.format(junk)) will be moved to the Trash. You can restore it from there.")
         }
+        if junk.contains(where: { $0.category == .installers }) {
+            lines.append("If Downloads or Desktop sync with iCloud, installers also disappear from your other devices.")
+        }
         if !trash.isEmpty {
             lines.append("\(CleanupModel.format(trash)) already in the Trash will be PERMANENTLY deleted. This cannot be undone.")
         }

@@ -19,7 +19,7 @@ FIRST START
 
 WHAT IT DOES
   Crap Scan     One scan for junk, large files, duplicates, apps and startup items
-  Cleanup       App caches, logs, Xcode leftovers and the Trash
+  Cleanup       App caches, logs, Xcode leftovers, old installers and the Trash
   Large Files   Files of 100 MB or more ("old" = unchanged for 3 months)
   Uninstaller   Removes an app and its leftovers
   Space Map     Shows what fills your home folder

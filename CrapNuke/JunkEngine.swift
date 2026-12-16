@@ -2,7 +2,7 @@ import Foundation
 
 /// The kinds of junk CrapNuke looks for.
 enum JunkCategory: String, CaseIterable, Identifiable {
-    case caches, logs, developer, trash
+    case caches, logs, developer, installers, trash
 
     var id: Self { self }
 
@@ -11,6 +11,7 @@ enum JunkCategory: String, CaseIterable, Identifiable {
         case .caches: "App caches"
         case .logs: "Logs"
         case .developer: "Developer leftovers"
+        case .installers: "Old installers"
         case .trash: "Trash"
         }
     }
@@ -20,6 +21,7 @@ enum JunkCategory: String, CaseIterable, Identifiable {
         case .caches: "Temporary files. Quit your apps before cleaning."
         case .logs: "Diaries apps keep. Mostly useful for troubleshooting."
         case .developer: "Xcode build files. The next build takes longer."
+        case .installers: "Installer files in Downloads and Desktop. Keep any you cannot download again."
         case .trash: "Deleted for good. This cannot be undone."
         }
     }
@@ -34,6 +36,7 @@ enum JunkCategory: String, CaseIterable, Identifiable {
             "Library/Developer/Xcode/iOS DeviceSupport",
             "Library/Developer/CoreSimulator/Caches",
         ]
+        case .installers: ["Downloads", "Desktop"]
         case .trash: [".Trash"]
         }
     }
@@ -94,7 +97,7 @@ struct JunkEngine {
         // The Trash goes first, so junk moved there afterwards can still be restored.
         let ordered = items.filter { $0.category == .trash } + items.filter { $0.category != .trash }
         for item in ordered {
-            guard isInsideAllowedFolder(item) else {
+            guard isInsideAllowedFolder(item), item.category == .trash || isCandidate(item.url, item.category) else {
                 result.failed.append(item)
                 continue
             }
@@ -114,6 +117,8 @@ struct JunkEngine {
 
     private func isCandidate(_ url: URL, _ category: JunkCategory) -> Bool {
         if category == .trash { return url.lastPathComponent != ".DS_Store" }
+        // In your own folders, only installer files count.
+        if category == .installers && !["dmg", "pkg", "xip"].contains(url.pathExtension.lowercased()) { return false }
         // Links could point anywhere, and macOS manages Apple's own caches.
         if (try? url.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true { return false }
         let name = url.lastPathComponent

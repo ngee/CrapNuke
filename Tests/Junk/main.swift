@@ -39,5 +39,11 @@ check(exists("Library/Logs/example.log"), "leaves unticked items")
 check(!exists(".Trash/old.txt"), "empties ticked Trash items")
 check(fm.fileExists(atPath: bin.appending(path: "Proj/a").path), "moved junk can be restored")
 
+make("Downloads/App.dmg"); make("Desktop/Tool.PKG"); make("Downloads/photos.zip"); make("Documents/Keep.dmg")
+let found = engine.scan().items.filter { $0.category == .installers }
+check(Set(found.map(\.name)) == ["App.dmg", "Tool.PKG"], "finds installers in Downloads and Desktop only")
+let zip = JunkItem(url: home.appending(path: "Downloads/photos.zip"), category: .installers, size: 1)
+check(engine.clean([zip]).failed.count == 1 && exists("Downloads/photos.zip"), "refuses other files in Downloads")
+check(engine.clean(found).removed.count == 2 && !exists("Downloads/App.dmg") && exists("Documents/Keep.dmg"), "moves only the chosen installers")
 try! fm.removeItem(at: base)
 exit(failures == 0 ? 0 : 1)
