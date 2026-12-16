@@ -32,7 +32,7 @@ own risk.
 
 ## Install from the disk image
 
-Download `CrapNuke-0.1.dmg` from
+Download `CrapNuke-0.2.dmg` from
 [Releases](https://github.com/ngee/CrapNuke/releases). It is an early version.
 
 - It runs on **Apple Silicon Macs (M1 or newer) only**, not Intel Macs, and

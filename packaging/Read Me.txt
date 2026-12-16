@@ -1,4 +1,4 @@
-CrapNuke 0.1
+CrapNuke 0.2
 ============
 
 A free cleaner for macOS.
