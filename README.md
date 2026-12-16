@@ -30,6 +30,17 @@ It does **not** scan for malware.
 This app removes files. Check what you tick, keep a backup, and use it at your
 own risk.
 
+## Install from the disk image
+
+If someone gave you `CrapNuke-0.1.dmg`:
+
+- It runs on **Apple Silicon Macs (M1 or newer) only**, not Intel Macs, and
+  needs macOS 14 or later.
+- Open it and drag **CrapNuke** onto **Applications**.
+- It is not notarized by Apple, so macOS blocks it the first time. Only continue
+  if you trust where you got it: open CrapNuke once, close the warning, then go
+  to **System Settings > Privacy & Security** and click **Open Anyway**.
+
 ## Build it
 
 You need macOS 14 or later and Xcode 16 or later.
