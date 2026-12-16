@@ -1,0 +1,46 @@
+CrapNuke 0.1
+============
+
+A free cleaner for macOS.
+
+REQUIREMENTS
+  - An Apple Silicon Mac (M1 or newer). This copy does NOT run on Intel Macs.
+  - macOS 14 or later.
+
+INSTALL
+  Drag CrapNuke onto the Applications folder in this window.
+
+FIRST START
+  This copy is not notarized by Apple, so macOS will block it the first time.
+  Only continue if you trust where you got it.
+  1. Open CrapNuke once and close the warning.
+  2. Open System Settings > Privacy & Security.
+  3. Scroll down and click "Open Anyway" next to CrapNuke.
+
+WHAT IT DOES
+  Crap Scan     One scan for junk, large files, duplicates, apps and startup items
+  Cleanup       App caches, logs, Xcode leftovers and the Trash
+  Large Files   Files of 100 MB or more ("old" = unchanged for 3 months)
+  Uninstaller   Removes an app and its leftovers
+  Space Map     Shows what fills your home folder
+  Duplicates    Exact copies; one copy always stays
+  Speed         Processor, memory, disk and startup helpers
+
+  It does not scan for malware.
+
+SAFETY
+  - Nothing is removed without your confirmation.
+  - Removed files go to the Trash. Exception: items you tick under "Trash"
+    on the Cleanup page are deleted for good.
+  - Quit other apps before cleaning their caches.
+  - Check what you tick and keep a backup. Use at your own risk.
+
+SOURCE CODE
+  https://github.com/ngee/CrapNuke
+  MIT licence, see License.txt. Not affiliated with MacPaw or CleanMyMac.
+
+Enjoy, and nuke the crap!
+
+  /\_/\      ~  ~
+ ( o.o )  ~
+  > ^ <   ~  CrapNuke

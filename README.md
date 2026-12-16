@@ -51,6 +51,12 @@ You need macOS 14 or later and Xcode 16 or later.
 
 Some folders are protected by macOS. CrapNuke tells you when it is blocked.
 
+## Make the disk image
+
+    ./make-dmg.sh
+
+The result is in `dist/`.
+
 ## Test it
 
     ./Tests/run.sh
