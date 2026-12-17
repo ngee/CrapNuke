@@ -5,7 +5,7 @@ A free cleaner for macOS.
 
 REQUIREMENTS
   - An Apple Silicon Mac (M1 or newer). This copy does NOT run on Intel Macs.
-  - macOS 14 or later.
+  - macOS 15 or later.
 
 INSTALL
   Drag CrapNuke onto the Applications folder in this window.

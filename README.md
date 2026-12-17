@@ -17,7 +17,7 @@ A free, open-source cleaner for macOS, written in SwiftUI.
 | Space Map | A ring chart of your home folder; cloud drives are optional |
 | Duplicates | Exact copies of 1 MB or more; one copy always stays |
 | Similar Photos | Look-alike shots in your Photos library and folders (not screenshots); one of each always stays |
-| Photo Clutter | Screenshots, and on macOS 15 guesses at receipts, documents and poor shots; favorites are never listed |
+| Photo Clutter | Screenshots, and guesses at receipts, documents and poor shots; favorites are never listed |
 | Browsers | Caches, history and cookies; bookmarks and passwords are never touched |
 | Speed | Processor, memory and disk use (also in the menu bar); switch startup helpers off and on |
 
@@ -41,7 +41,7 @@ Download `CrapNuke-0.4.dmg` from
 [Releases](https://github.com/ngee/CrapNuke/releases). It is an early version.
 
 - It runs on **Apple Silicon Macs (M1 or newer) only**, not Intel Macs, and
-  needs macOS 14 or later.
+  needs macOS 15 (Sequoia) or later.
 - Open it and drag **CrapNuke** onto **Applications**.
 - It is not notarized by Apple, so macOS blocks it the first time. Only continue
   if you trust where you got it: open CrapNuke once, close the warning, then go
@@ -49,7 +49,7 @@ Download `CrapNuke-0.4.dmg` from
 
 ## Build it
 
-You need macOS 14 or later and Xcode 16 or later.
+You need macOS 15 or later and Xcode 16 or later.
 
 1. Open `CrapNuke.xcodeproj` in Xcode.
 2. Press **Run**.
