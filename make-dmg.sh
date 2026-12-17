@@ -2,7 +2,7 @@
 # Builds CrapNuke and packs it into dist/CrapNuke-<version>.dmg (Apple Silicon, not notarized).
 set -e
 cd "$(dirname "$0")"
-VERSION=0.3
+VERSION=0.4
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
@@ -14,7 +14,8 @@ ditto --norsrc --noextattr --noqtn build/Build/Products/Release/CrapNuke.app "$a
 # Remove build paths, which contain your user name, then sign again.
 strip -S -x "$app/Contents/MacOS/CrapNuke"
 xattr -cr "$app"
-codesign --force --deep -s - "$app"
+# Hardened runtime: other programs cannot inject code to borrow CrapNuke's disk access.
+codesign --force --deep --options runtime --entitlements packaging/CrapNuke.entitlements -s - "$app"
 codesign --verify --strict --deep "$app"
 
 ln -s /Applications "$stage/Applications"
