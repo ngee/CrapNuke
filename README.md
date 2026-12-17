@@ -72,3 +72,14 @@ helper off and on with `launchctl`.
 ## License
 
 [MIT](LICENSE). Not affiliated with MacPaw or CleanMyMac.
+
+---
+
+Enjoy, and may your Mac be forever crap-free!
+
+```
+     \  |  /
+   ──  BOOM  ──
+     /  |  \     CrapNuke
+    [_______]
+```
