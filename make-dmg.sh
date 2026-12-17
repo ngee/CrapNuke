@@ -2,7 +2,7 @@
 # Builds CrapNuke and packs it into dist/CrapNuke-<version>.dmg (Apple Silicon, not notarized).
 set -e
 cd "$(dirname "$0")"
-VERSION=0.4
+VERSION=0.5
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
